@@ -1,17 +1,14 @@
-import http from "http";
+import app from "./src/app.js";
+import connectDatabase from "./src/config/database.js";
 
 const PORT = 3000;
-const rotas = {
-    "/" : "Curso de Express API",
-    "/livros" : "Pagina de Livros",
-    "/autores" : "Pagina de Autores"
+
+async function startServer() {
+    await connectDatabase();
+
+    app.listen(PORT, () => {
+        console.log(`Server running at http://localhost:${PORT}/`);
+    });
 }
 
-const server = http.createServer((req, res) => {
-    res.writeHead(200, { "Content-Type": "text/plain"});
-    res.end(rotas[req.url]);
-});
-
-server.listen(PORT, () => {
-    console.log("Server running at http://localhost:3000/");
-})
+startServer();
